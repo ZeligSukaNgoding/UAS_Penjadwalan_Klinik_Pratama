@@ -184,7 +184,7 @@ const updateDoctor = async (req, res) => {
       SET specialization = ?, room = ?, is_active = ?
       WHERE id = ?
       `,
-      [specialization, room || null, Boolean(is_active), id]
+      [specialization, room || null, Number(is_active) === 1 ? 1 : 0, id]
     );
 
     await connection.commit();

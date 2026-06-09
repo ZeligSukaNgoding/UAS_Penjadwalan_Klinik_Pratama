@@ -220,25 +220,35 @@ const getPatientDashboard = async (req, res) => {
     );
 
     const [history] = await db.execute(
-      `
-      SELECT 
-        s.id,
-        s.consultation_date,
-        s.start_time,
-        s.end_time,
-        s.queue_number,
-        s.status,
-        s.notes,
-        doctor_user.name AS doctor_name,
-        d.specialization
-      FROM consultation_schedules s
-      JOIN doctors d ON s.doctor_id = d.id
-      JOIN users doctor_user ON d.user_id = doctor_user.id
-      WHERE s.patient_id = ?
-      ORDER BY s.consultation_date DESC, s.start_time DESC
-      `,
-      [patientId]
-    );
+  `
+  SELECT 
+    s.id,
+    s.consultation_date,
+    s.start_time,
+    s.end_time,
+    s.queue_number,
+    s.status,
+    s.notes,
+    doctor_user.name AS doctor_name,
+    d.specialization,
+    CASE 
+      WHEN s.status = 'done' THEN (
+        SELECT GROUP_CONCAT(mr.note SEPARATOR '<br>')
+        FROM medicine_recommendations mr
+        WHERE mr.schedule_id = s.id
+        AND mr.note IS NOT NULL
+        AND mr.note <> ''
+      )
+      ELSE NULL
+    END AS patient_note
+  FROM consultation_schedules s
+  JOIN doctors d ON s.doctor_id = d.id
+  JOIN users doctor_user ON d.user_id = doctor_user.id
+  WHERE s.patient_id = ?
+  ORDER BY s.consultation_date DESC, s.start_time DESC
+  `,
+  [patientId]
+);
 
     return res.json({
       message: 'Dashboard pasien berhasil diambil',

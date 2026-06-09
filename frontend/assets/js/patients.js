@@ -106,7 +106,14 @@ patientForm.addEventListener("submit", async (event) => {
 });
 
 async function deletePatient(id) {
-  if (!confirm("Yakin ingin menghapus pasien ini?")) return;
+  const confirmed = await showConfirm({
+  title: "Hapus Dokter",
+  message: "Yakin ingin menghapus pasien ini?",
+  confirmText: "Hapus",
+  cancelText: "Batal"
+});
+
+if (!confirmed) return;
 
   try {
     await apiRequest(`/patients/${id}`, { method: "DELETE" });

@@ -35,8 +35,15 @@ function renderPatientOptions() {
 
 function renderDoctorOptions() {
   const select = document.getElementById("doctorId");
-  select.innerHTML = `<option value="">Pilih dokter</option>` + doctors
-    .map((doctor) => `<option value="${doctor.id}">${doctor.name} - ${doctor.specialization || "Dokter"}</option>`)
+
+  const activeDoctors = doctors.filter((doctor) => Number(doctor.is_active) === 1); 
+
+  select.innerHTML = `<option value="">Pilih dokter</option>` + activeDoctors
+    .map((doctor) => `
+      <option value="${doctor.id}">
+        ${doctor.name} - ${doctor.specialization || "Dokter"}
+      </option>
+    `)
     .join("");
 }
 
@@ -148,7 +155,15 @@ scheduleForm.addEventListener("submit", async (event) => {
 });
 
 async function deleteSchedule(id) {
-  if (!confirm("Yakin ingin menghapus jadwal ini?")) return;
+  const confirmed = await showConfirm({
+  title: "Hapus Jadwal",
+  message: "Yakin ingin menghapus jadwal ini?",
+  confirmText: "Hapus",
+  cancelText: "Batal"
+});
+
+if (!confirmed) return;
+
 
   try {
     await apiRequest(`/schedules/${id}`, { method: "DELETE" });

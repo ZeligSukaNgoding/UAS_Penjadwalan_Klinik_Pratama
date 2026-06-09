@@ -82,7 +82,7 @@ doctorForm.addEventListener("submit", async (event) => {
     address: document.getElementById("address").value.trim(),
     specialization: document.getElementById("specialization").value.trim(),
     room: document.getElementById("room").value.trim(),
-    is_active: document.getElementById("isActive").value
+    is_active: Number(document.getElementById("isActive").value) === 1 ? 1 : 0
   };
 
   if (!id) {
@@ -112,7 +112,14 @@ doctorForm.addEventListener("submit", async (event) => {
 });
 
 async function deleteDoctor(id) {
-  if (!confirm("Yakin ingin menghapus dokter ini?")) return;
+  const confirmed = await showConfirm({
+  title: "Hapus Dokter",
+  message: "Yakin ingin menghapus dokter ini?",
+  confirmText: "Hapus",
+  cancelText: "Batal"
+});
+
+if (!confirmed) return;
 
   try {
     await apiRequest(`/doctors/${id}`, { method: "DELETE" });

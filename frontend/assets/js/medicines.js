@@ -139,7 +139,14 @@ medicineMasterForm.addEventListener("submit", async (event) => {
 });
 
 async function deactivateMedicine(id) {
-  if (!confirm("Yakin ingin menonaktifkan obat ini?")) return;
+  const confirmed = await showConfirm({
+  title: "Hapus Dokter",
+  message: "Yakin ingin menghapus obat ini?",
+  confirmText: "Hapus",
+  cancelText: "Batal"
+});
+
+if (!confirmed) return;
 
   try {
     await apiRequest(`/medicines/${id}`, { method: "DELETE" });

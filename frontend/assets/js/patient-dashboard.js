@@ -38,7 +38,7 @@ function renderHistory(items) {
   const tbody = document.getElementById("historyBody");
 
   if (!items.length) {
-    tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Belum ada riwayat konsultasi.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="empty-state">Belum ada riwayat konsultasi.</td></tr>`;
     return;
   }
 
@@ -51,6 +51,7 @@ function renderHistory(items) {
         <td>${item.queue_number}</td>
         <td>${formatTime(item.start_time)} - ${formatTime(item.end_time)}</td>
         <td>${statusBadge(item.status)}</td>
+        <td>${item.status === "done" ? item.patient_note || "-" : "-"}</td>
       </tr>
     `)
     .join("");
