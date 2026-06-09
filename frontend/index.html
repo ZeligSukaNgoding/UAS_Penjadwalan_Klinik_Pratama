@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Penjadwalan Klinik Utama</title>
+  
+  <script>
+    const token = localStorage.getItem('token');
+    const user = localStorage.getItem('user');
+
+    if (!token || !user) {
+      window.location.href = 'login.html';
+    } else {
+      const parsedUser = JSON.parse(user);
+      if (parsedUser.role === 'admin') window.location.href = 'admin-dashboard.html';
+      else if (parsedUser.role === 'doctor') window.location.href = 'doctor-dashboard.html';
+      else if (parsedUser.role === 'patient') window.location.href = 'patient-dashboard.html';
+      else window.location.href = 'login.html';
+    }
+  </script>
+</head>
+<body>
+  Mengalihkan halaman...
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Pasien - Klinik Utama</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-box small">+</div>
+        <div>
+          <h2>Klinik Utama</h2>
+          <p>Admin Klinik</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="../admin-dashboard.html">Dashboard</a>
+        <a class="active" href="patients.html">Data Pasien</a>
+        <a href="doctors.html">Data Dokter</a>
+        <a href="schedules.html">Jadwal Konsultasi</a>
+        <a href="medicines.html">Data Obat</a>
+      </nav>
+      <button class="btn btn-danger-outline" onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Master Data</p>
+          <h1>Data Pasien</h1>
+        </div>
+        <div id="userInfo" class="user-pill"></div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 id="formTitle">Tambah Pasien</h2>
+          <p>Pasien dapat login menggunakan nomor rekam medis dan tanggal lahir.</p>
+        </div>
+
+        <form id="patientForm" class="form-grid">
+          <input type="hidden" id="patientId" />
+
+          <div class="form-group">
+            <label>Nama</label>
+            <input id="name" required placeholder="Nama pasien" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input id="email" type="email" required placeholder="email@contoh.com" />
+          </div>
+          <div class="form-group">
+            <label>No. Telepon</label>
+            <input id="phone" placeholder="08xxxxxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label>Nomor Rekam Medis</label>
+            <input id="medicalRecord" required placeholder="Contoh: RM001" />
+          </div>
+          <div class="form-group">
+            <label>Tanggal Lahir</label>
+            <input id="birthDate" type="date" required />
+          </div>
+          <div class="form-group">
+            <label>Jenis Kelamin</label>
+            <select id="gender" required>
+              <option value="">Pilih</option>
+              <option value="male">Laki-laki</option>
+              <option value="female">Perempuan</option>
+            </select>
+          </div>
+          <div class="form-group full-grid">
+            <label>Alamat</label>
+            <textarea id="address" rows="3" placeholder="Alamat pasien"></textarea>
+          </div>
+
+          <div class="form-actions full-grid">
+            <button class="btn btn-primary" type="submit">Simpan</button>
+            <button class="btn btn-secondary" type="button" id="cancelEditBtn">Batal Edit</button>
+          </div>
+        </form>
+        <p id="message" class="message left"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>Daftar Pasien</h2>
+            <p>Kelola data pasien klinik.</p>
+          </div>
+          <button id="reloadBtn" class="btn btn-secondary">Refresh</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>RM</th>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>No. Telepon</th>
+                <th>Tanggal Lahir</th>
+                <th>Gender</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="patientsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/patients.js"></script>
+</body>
+</html>

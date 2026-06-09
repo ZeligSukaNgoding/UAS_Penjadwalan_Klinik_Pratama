@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin - Klinik Utama</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-box small">+</div>
+        <div>
+          <h2>Klinik Utama</h2>
+          <p>Admin Klinik</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="active" href="admin-dashboard.html">Dashboard</a>
+        <a href="pages/patients.html">Data Pasien</a>
+        <a href="pages/doctors.html">Data Dokter</a>
+        <a href="pages/schedules.html">Jadwal Konsultasi</a>
+        <a href="pages/medicines.html">Data Obat</a>
+      </nav>
+      <button class="btn btn-danger-outline" onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h1>Ringkasan Klinik Hari Ini</h1>
+        </div>
+        <div id="userInfo" class="user-pill"></div>
+      </header>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span>Total Pasien</span>
+          <strong id="totalPatients">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Total Dokter</span>
+          <strong id="totalDoctors">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Jadwal Hari Ini</span>
+          <strong id="todaySchedules">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Tingkat Kehadiran</span>
+          <strong id="attendanceRate">0%</strong>
+        </article>
+      </section>
+
+
+      <section class="panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>Export Laporan Harian</h2>
+            <p>Laporan admin berisi ringkasan pasien harian dan okupansi dokter.</p>
+          </div>
+          <div class="report-actions">
+            <div class="form-group report-date-field">
+              <label for="reportDate">Tanggal</label>
+              <input type="date" id="reportDate" />
+            </div>
+            <button class="btn btn-secondary" id="previewReportBtn" type="button">Tampilkan</button>
+            <button class="btn btn-primary" id="exportReportBtn" type="button">Export CSV</button>
+            <button class="btn btn-secondary" id="printReportBtn" type="button">Cetak</button>
+          </div>
+        </div>
+
+        <div class="report-summary-grid">
+          <article>
+            <span>Pasien Terjadwal</span>
+            <strong id="reportDailyPatients">0</strong>
+          </article>
+          <article>
+            <span>Total Jadwal</span>
+            <strong id="reportDailySchedules">0</strong>
+          </article>
+          <article>
+            <span>Selesai</span>
+            <strong id="reportDone">0</strong>
+          </article>
+          <article>
+            <span>Dibatalkan</span>
+            <strong id="reportCancelled">0</strong>
+          </article>
+        </div>
+
+        <div class="content-grid two-columns report-preview-grid">
+          <div>
+            <h3>Pasien Hari Ini</h3>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>Pasien</th>
+                    <th>Dokter</th>
+                    <th>Jam</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="reportPatientsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3>Okupansi Dokter</h3>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dokter</th>
+                    <th>Jadwal</th>
+                    <th>Selesai</th>
+                    <th>Okupansi</th>
+                  </tr>
+                </thead>
+                <tbody id="reportOccupancyBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p id="reportMessage" class="message left"></p>
+      </section>
+
+      <section class="content-grid two-columns">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Okupansi Dokter</h2>
+            <p>Kapasitas dihitung dari 8 slot per dokter per hari.</p>
+          </div>
+          <canvas id="occupancyChart"></canvas>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Tingkat Kehadiran</h2>
+            <p>Perbandingan selesai, tidak hadir, dan dibatalkan.</p>
+          </div>
+          <canvas id="attendanceChart"></canvas>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>Antrean Harian</h2>
+            <p>Daftar jadwal konsultasi pada tanggal hari ini.</p>
+          </div>
+          <a class="btn btn-secondary" href="pages/schedules.html">Kelola Jadwal</a>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>No. Antrean</th>
+                <th>Pasien</th>
+                <th>Dokter</th>
+                <th>Jam</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="dailyQueueBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/admin-dashboard.js"></script>
+</body>
+</html>

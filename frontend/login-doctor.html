@@ -1,0 +1,45 @@
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Dokter - Klinik Pratama</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="login-body">
+  <main class="login-container">
+    <section class="login-card">
+      <div class="login-brand">
+        <div class="logo-box">+</div>
+        <h1>Login Dokter</h1>
+        <p>Masuk menggunakan akun dokter yang dibuat oleh admin</p>
+      </div>
+
+      <form id="loginForm" class="form-stack" data-expected-role="doctor" data-button-text="Login Dokter">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Masukkan email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Masukkan password" required />
+        </div>
+
+        <button type="submit" id="loginButton" class="btn btn-primary full-width">Login Dokter</button>
+        <p id="message" class="message"></p>
+      </form>
+
+      <div class="login-help">
+        <span>Akun dokter dibuat oleh Admin Klinik pada menu Data Dokter.</span>
+      </div>
+
+      <a href="login.html" class="back-link">← Kembali pilih role</a>
+    </section>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

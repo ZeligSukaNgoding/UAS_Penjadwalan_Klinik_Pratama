@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Obat - Klinik Utama</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-box small">+</div>
+        <div>
+          <h2>Klinik Utama</h2>
+          <p>Admin Klinik</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="../admin-dashboard.html">Dashboard</a>
+        <a href="patients.html">Data Pasien</a>
+        <a href="doctors.html">Data Dokter</a>
+        <a href="schedules.html">Jadwal Konsultasi</a>
+        <a class="active" href="medicines.html">Data Obat</a>
+      </nav>
+      <button class="btn btn-danger-outline" onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Master Data</p>
+          <h1>Data Obat</h1>
+        </div>
+        <div id="userInfo" class="user-pill"></div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 id="medicineFormTitle">Tambah Obat</h2>
+          <p>Nama obat yang ditambahkan di sini akan muncul di form rekomendasi obat dokter.</p>
+        </div>
+
+        <form id="medicineMasterForm" class="form-grid">
+          <input type="hidden" id="medicineMasterId" />
+
+          <div class="form-group">
+            <label>Nama Obat</label>
+            <input id="medicineName" required placeholder="Contoh: Paracetamol" />
+          </div>
+          <div class="form-group">
+            <label>Dosis Default</label>
+            <input id="defaultDosage" placeholder="Contoh: 500 mg" />
+          </div>
+          <div class="form-group full-grid">
+            <label>Aturan Pakai / Takaran Default</label>
+            <input id="defaultUsageRule" placeholder="Contoh: 3x sehari setelah makan" />
+          </div>
+          <div class="form-group full-grid">
+            <label>Catatan Obat</label>
+            <textarea id="medicineNotes" rows="3" placeholder="Catatan tambahan untuk obat"></textarea>
+          </div>
+          <div class="form-group edit-only-medicine">
+            <label>Status Obat</label>
+            <select id="medicineIsActive">
+              <option value="true">Aktif</option>
+              <option value="false">Tidak Aktif</option>
+            </select>
+          </div>
+
+          <div class="form-actions full-grid">
+            <button class="btn btn-primary" type="submit">Simpan Obat</button>
+            <button class="btn btn-secondary" type="button" id="cancelMedicineEditBtn">Batal Edit</button>
+          </div>
+        </form>
+        <p id="message" class="message left"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>Daftar Obat</h2>
+            <p>Kelola master obat klinik.</p>
+          </div>
+          <button id="reloadMedicinesBtn" class="btn btn-secondary">Refresh</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Obat</th>
+                <th>Dosis Default</th>
+                <th>Aturan Pakai</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="medicinesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Rekomendasi Obat Pasien</h2>
+          <p>Data obat yang diinput dokter saat konsultasi pasien.</p>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>No. RM</th>
+                <th>Pasien</th>
+                <th>Dokter</th>
+                <th>Obat</th>
+                <th>Dosis</th>
+                <th>Aturan Pakai</th>
+                <th>Durasi</th>
+              </tr>
+            </thead>
+            <tbody id="recommendationsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/medicines.js"></script>
+</body>
+</html>

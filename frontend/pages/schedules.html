@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jadwal Konsultasi - Klinik Utama</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-box small">+</div>
+        <div>
+          <h2>Klinik Utama</h2>
+          <p>Admin Klinik</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="../admin-dashboard.html">Dashboard</a>
+        <a href="patients.html">Data Pasien</a>
+        <a href="doctors.html">Data Dokter</a>
+        <a class="active" href="schedules.html">Jadwal Konsultasi</a>
+        <a href="medicines.html">Data Obat</a>
+      </nav>
+      <button class="btn btn-danger-outline" onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Transaksi</p>
+          <h1>Jadwal Konsultasi</h1>
+        </div>
+        <div id="userInfo" class="user-pill"></div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 id="formTitle">Tambah Jadwal</h2>
+          <p>Nomor antrean akan dibuat otomatis oleh sistem saat tambah jadwal.</p>
+        </div>
+
+        <form id="scheduleForm" class="form-grid">
+          <input type="hidden" id="scheduleId" />
+
+          <div class="form-group">
+            <label>Pasien</label>
+            <select id="patientId" required>
+              <option value="">Pilih pasien</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Dokter</label>
+            <select id="doctorId" required>
+              <option value="">Pilih dokter</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Jam Mulai</label>
+            <input id="startTime" type="time" required />
+          </div>
+          <div class="form-group">
+            <label>Jam Selesai</label>
+            <input id="endTime" type="time" required />
+          </div>
+          <div class="form-group">
+            <label>Tanggal Konsultasi</label>
+            <input id="consultationDate" type="date" required />
+          </div>
+          <div class="form-group edit-only">
+            <label>Status</label>
+            <select id="status">
+              <option value="scheduled">Terjadwal</option>
+              <option value="waiting">Menunggu</option>
+              <option value="done">Selesai</option>
+              <option value="absent">Tidak Hadir</option>
+              <option value="cancelled">Dibatalkan</option>
+            </select>
+          </div>
+          <div class="form-group full-grid">
+            <label>Catatan</label>
+            <textarea id="notes" rows="3" placeholder="Catatan konsultasi"></textarea>
+          </div>
+
+          <div class="form-actions full-grid">
+            <button class="btn btn-primary" type="submit">Simpan</button>
+            <button class="btn btn-secondary" type="button" id="cancelEditBtn">Batal Edit</button>
+          </div>
+        </form>
+        <p id="message" class="message left"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>Daftar Jadwal</h2>
+            <p>Kelola antrean dan status jadwal konsultasi.</p>
+          </div>
+          <button id="reloadBtn" class="btn btn-secondary">Refresh</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>No. Antrean</th>
+                <th>Pasien</th>
+                <th>Dokter</th>
+                <th>Jam</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="schedulesBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/schedules.js"></script>
+</body>
+</html>

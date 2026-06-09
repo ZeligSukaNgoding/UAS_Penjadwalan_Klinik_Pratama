@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Admin Klinik - Klinik Pratama</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="login-body">
+  <main class="login-container">
+    <section class="login-card">
+      <div class="login-brand">
+        <div class="logo-box">+</div>
+        <h1>Login Admin Klinik</h1>
+        <p>Masuk menggunakan email dan password admin</p>
+      </div>
+
+      <form id="loginForm" class="form-stack" data-expected-role="admin" data-button-text="Login Admin">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Masukkan email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Masukkan password" required />
+        </div>
+
+        <button type="submit" id="loginButton" class="btn btn-primary full-width">Login Admin</button>
+        <p id="message" class="message"></p>
+      </form>
+
+      <div class="login-help">
+        <strong>Admin default</strong>
+        <span>Email: admin@klinik.com</span>
+        <span>Password: admin123</span>
+      </div>
+
+      <a href="login.html" class="back-link">← Kembali pilih role</a>
+    </section>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>Dashboard Pasien - Klinik Utama</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-box small">+</div>
+        <div>
+          <h2>Klinik Utama</h2>
+          <p>Pasien</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="active" href="patient-dashboard.html">Dashboard</a>
+      </nav>
+      <button class="btn btn-danger-outline" onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Dashboard Pasien</p>
+          <h1>Jadwal Konsultasi Saya</h1>
+        </div>
+        <div id="userInfo" class="user-pill"></div>
+      </header>
+
+      <section class="panel highlight-panel">
+        <div class="panel-header">
+          <h2>Jadwal Konsultasi Terdekat</h2>
+          <p>Informasi jadwal konsultasi yang masih aktif.</p>
+        </div>
+        <div id="nextScheduleBox" class="schedule-card"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Riwayat Konsultasi</h2>
+          <p>Daftar jadwal konsultasi milik pasien.</p>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Dokter</th>
+                <th>Spesialisasi</th>
+                <th>No. Antrean</th>
+                <th>Jam</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/patient-dashboard.js"></script>
+</body>
+</html>

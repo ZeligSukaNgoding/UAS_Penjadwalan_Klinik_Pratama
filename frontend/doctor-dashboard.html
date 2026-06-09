@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Dokter - Klinik Utama</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="logo-box small">+</div>
+          <div>
+            <h2>Klinik Utama</h2>
+            <p>Dokter</p>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="active" href="doctor-dashboard.html">Dashboard</a>
+          
+        </nav>
+        <button class="btn btn-danger-outline" onclick="logout()">
+          Logout
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Dashboard Dokter</p>
+            <h1>Jadwal dan Antrean Hari Ini</h1>
+          </div>
+          <div id="userInfo" class="user-pill"></div>
+        </header>
+
+        <section class="stats-grid three">
+          <article class="stat-card">
+            <span>Total Jadwal Hari Ini</span>
+            <strong id="todayTotal">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Menunggu</span>
+            <strong id="waitingTotal">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Selesai</span>
+            <strong id="doneTotal">0</strong>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Antrean Pasien</h2>
+            <p>Dokter dapat mengubah status konsultasi pasien.</p>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>No. Antrean</th>
+                  <th>Nama Pasien</th>
+                  <th>No. Telepon</th>
+                  <th>Jam</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="doctorQueueBody"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel" id="medicinePanel">
+          <div class="panel-header">
+            <h2>Rekomendasi Obat</h2>
+            <p>Dokter dapat menambahkan rekomendasi obat yang langsung terhubung ke jadwal dan pasien.</p>
+          </div>
+
+          <form id="medicineForm" class="form-grid">
+            <div class="form-group full-grid">
+              <label for="medicineScheduleId">Pasien / Jadwal Konsultasi</label>
+              <select id="medicineScheduleId" required>
+                <option value="">Pilih pasien dari antrean hari ini</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="medicineQueueNumber">No. Antrean</label>
+              <input
+                type="text"
+                id="medicineQueueNumber"
+                placeholder="Otomatis setelah pilih pasien"
+                readonly
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="medicinePatientName">Nama Pasien</label>
+              <input
+                type="text"
+                id="medicinePatientName"
+                placeholder="Otomatis setelah pilih pasien"
+                readonly
+              />
+            </div>
+
+            <div class="form-group full-grid">
+              <label for="medicineId">Nama Obat</label>
+              <select id="medicineId" required>
+                <option value="">Pilih obat</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="dosage">Dosis</label>
+              <input
+                type="text"
+                id="dosage"
+                placeholder="Contoh: 500 mg"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="usageRule">Aturan Pakai / Takaran</label>
+              <input
+                type="text"
+                id="usageRule"
+                placeholder="Contoh: 3x sehari setelah makan"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="duration">Durasi</label>
+              <input
+                type="text"
+                id="duration"
+                placeholder="Contoh: 5 hari"
+              />
+            </div>
+
+            <div class="form-group full-grid">
+              <label for="medicineNote">Catatan</label>
+              <textarea
+                id="medicineNote"
+                rows="3"
+                placeholder="Catatan tambahan untuk pasien"
+              ></textarea>
+            </div>
+
+            <div class="form-actions full-grid">
+              <button type="submit" class="btn btn-primary">
+                Simpan Rekomendasi Obat
+              </button>
+            </div>
+          </form>
+          <p id="message" class="message left"></p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Riwayat Rekomendasi Obat</h2>
+            <p>Daftar rekomendasi obat yang sudah dibuat oleh dokter.</p>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>No. Antrean</th>
+                  <th>Pasien</th>
+                  <th>Obat</th>
+                  <th>Dosis</th>
+                  <th>Aturan Pakai</th>
+                  <th>Durasi</th>
+                </tr>
+              </thead>
+              <tbody id="doctorMedicineBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/doctor-dashboard.js"></script>
+  </body>
+</html>
