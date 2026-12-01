@@ -1,9 +1,0 @@
-exclude:
-  - backend/node_modules
-  - backend/vendor
-  - backend/package.json
-  - backend/package-lock.json
-  - backend/.env
-  - node_modules
-  - vendor
-  - .git
